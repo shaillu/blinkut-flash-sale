@@ -1,0 +1,32 @@
+x-app: &app
+  image: node:22-alpine
+  working_dir: /app
+  volumes: [".:/app"]
+  restart: always
+  depends_on:
+    postgres: {condition: service_healthy}
+    install: {condition: service_completed_successfully}
+x-env: &env
+  DATABASE_URL: postgres://postgres:dev@postgres/postgres
+  REDIS_URL: redis://redis
+  AUTH_SECRET: ${AUTH_SECRET:-change-me}
+  INTERNAL_SECRET: ${INTERNAL_SECRET:-change-me-too}
+  WEBHOOK_SECRET: whsec_aiopen_r2_test
+  INVENTORY_URL: http://inventory:3000
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment: {POSTGRES_PASSWORD: dev}
+    volumes: ["./schema.sql:/docker-entrypoint-initdb.d/s.sql"]
+    healthcheck: {test: ["CMD","pg_isready","-h","127.0.0.1","-U","postgres"], interval: 2s, retries: 30}
+  redis: {image: "redis:7-alpine", command: redis-server --appendonly yes}
+  install: {image: node:22-alpine, working_dir: /app, volumes: [".:/app"], command: npm install}
+  inventory: {<<: *app, command: node inventory.js, environment: {<<: *env, SERVICE: inventory, EVAL: "1"}}
+  checkout: {<<: *app, command: node checkout.js, environment: {<<: *env, SERVICE: checkout}}
+  catalog: {<<: *app, command: node readers.js, environment: {<<: *env, SERVICE: catalog}}
+  notify: {<<: *app, command: node readers.js, environment: {<<: *env, SERVICE: notify}}
+  gateway:
+    image: nginx:1.27-alpine
+    ports: ["8080:80"]
+    volumes: ["./nginx.conf:/etc/nginx/nginx.conf"]
+    depends_on: [inventory, checkout, catalog]
