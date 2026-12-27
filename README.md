@@ -1,6 +1,6 @@
 # Blinkut flash sale
 
-Live link: (add after deployment)
+Live link: https://suppliers-ultram-dont-dolls.trycloudflare.com
 
 ## Setup
     cp .env.example .env    # then set your own secrets
@@ -13,7 +13,7 @@ API on port 8080. See ARCHITECTURE.md.
 ## Load test
     k6 run -e BASE=http://localhost:8080 load.js
 Local laptop check (500 VUs, 3000 iterations, stock 100): database showed 100 confirmed, 0 available.
-Requests per second, p95 and error rate on the deployment: not measured yet.
+Laptop run: 3902 requests, p95 2.62 s, 0.02% errors, 64.6 req/s average. One reserve request hung for 60 s (cause not yet known). Not yet measured through the live link.
 
 ## Events (Redis stream `events`)
 Envelope `{event_id, type, key, cid, ts, data}`.
@@ -27,3 +27,4 @@ Envelope `{event_id, type, key, cid, ts, data}`.
 ## AI usage log
 Claude (Anthropic) generated the services, schema, Docker setup, load test and docs, and suggested the load fixes.
 I ran it locally, tested it and pushed it. (Add any other changes or tools.)
+
