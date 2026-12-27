@@ -13,7 +13,7 @@ API on port 8080. See ARCHITECTURE.md.
 ## Load test
     k6 run -e BASE=http://localhost:8080 load.js
 Local laptop check (500 VUs, 3000 iterations, stock 100): database showed 100 confirmed, 0 available.
-Laptop run: 3902 requests, p95 2.62 s, 0.02% errors, 64.6 req/s average. One reserve request hung for 60 s (cause not yet known). Not yet measured through the live link.
+Laptop run: 3902 requests, p95 2.62 s, 0.02% errors, 64.6 req/s average. One reserve request hung for 60 s (cause not yet known). Live link run (Cloudflare quick tunnel to the same laptop that ran k6, 150 VUs, 1000 iterations, stock 100): 150.6 req/s, p95 323 ms, 0% errors, 100 confirmed, 0 unresolved.
 
 ## Events (Redis stream `events`)
 Envelope `{event_id, type, key, cid, ts, data}`.
@@ -27,4 +27,5 @@ Envelope `{event_id, type, key, cid, ts, data}`.
 ## AI usage log
 Claude (Anthropic) generated the services, schema, Docker setup, load test and docs, and suggested the load fixes.
 I ran it locally, tested it and pushed it. (Add any other changes or tools.)
+
 
