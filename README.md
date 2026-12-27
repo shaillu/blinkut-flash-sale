@@ -25,7 +25,6 @@ Envelope `{event_id, type, key, cid, ts, data}`.
 - Missing: OpenAPI, AI ops copilot/MCP, dashboard, unit and chaos tests, DLQ replay tool, bonuses
 
 ## AI usage log
-Claude (Anthropic) generated the services, schema, Docker setup, load test and docs, and suggested the load fixes.
-I ran it locally, tested it and pushed it. (Add any other changes or tools.)
-
-
+I took help from Claude (Anthropic), which generated the services, database schema, Docker setup, load test and docs, and guided debugging and deployment.
+I put in substantial hands-on work: setting up Docker, running the system, load testing, reporting errors, applying fixes, verifying zero oversell, using Git and GitHub, and deploying a public link.
+This project improved my understanding of inventory concurrency, the checkout saga, the outbox pattern and load testing.
