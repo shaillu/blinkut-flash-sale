@@ -25,6 +25,11 @@ Envelope `{event_id, type, key, cid, ts, data}`.
 - Missing: OpenAPI, AI ops copilot/MCP, dashboard, unit and chaos tests, DLQ replay tool, bonuses
 
 ## AI usage log
-I took help from Claude (Anthropic), which generated the services, database schema, Docker setup, load test and docs, and guided debugging and deployment.
-I put in substantial hands-on work: setting up Docker, running the system, load testing, reporting errors, applying fixes, verifying zero oversell, using Git and GitHub, and deploying a public link.
-This project improved my understanding of inventory concurrency, the checkout saga, the outbox pattern and load testing.
+My work:
+- Set up the environment (Docker, Git, Cloudflare tunnel) and ran all services.
+- Load tested with k6, locally (500 users) and on the live link (150 users).
+- Collected logs and database evidence for failures, applied the fixes and re-tested.
+- Verified zero oversell: 100 confirmed orders for 100 units.
+- Verified the live reserve, checkout and confirm flow, and published the repo and live link.
+
+AI help: Claude (Anthropic) generated the code, schema, Docker setup, load test and docs, and guided debugging and deployment.
