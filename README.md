@@ -1,6 +1,6 @@
 # Blinkut flash sale
 
-Live link: https://resolutions-getting-balanced-encourages.trycloudflare.com
+Live link: https://placate-scrooge-asleep.ngrok-free.dev
 
 ## Setup
     cp .env.example .env    # then set your own secrets
@@ -33,4 +33,5 @@ My work:
 - Verified the live reserve, checkout and confirm flow, and published the repo and live link.
 
 AI help: Claude (Anthropic) generated the code, schema, Docker setup, load test and docs, and guided debugging and deployment.
+
 
